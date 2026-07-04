@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PromptLens — Privacy Policy</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14151a;--line:#2c2f38;--paper:#ece9e2;--dim:#9a978f;--brass:#c9a227;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+body{margin:0;background:var(--ink);color:var(--paper);
+  font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:32px 24px 64px}
+a{color:var(--brass)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:36px;margin:24px 0 6px}
+h2{font-family:var(--mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--brass);margin:36px 0 10px}
+p,li{color:var(--dim);font-size:15.5px}
+.updated{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.wordmark{font-family:var(--mono);font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+.wordmark b{color:var(--brass);font-weight:500}
+code{font-family:var(--mono);font-size:13px;background:#1d1f26;padding:1px 6px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="wordmark" href="index.html" style="text-decoration:none;color:var(--paper)">Prompt<b>Lens</b></a>
+<h1>Privacy Policy</h1>
+<p class="updated">Last updated: July 2026 · applies to PromptLens v1.1.0 and later</p>
+
+<h2>Summary</h2>
+<p>PromptLens collects no data. It has no backend server, no accounts, no analytics, and no
+telemetry. Everything it does happens in your browser and in direct requests to the AI provider
+you configure.</p>
+
+<h2>What the extension stores</h2>
+<ul>
+  <li><strong>Your API key</strong> — stored in <code>chrome.storage.local</code> on your device only. It is never synced, never sent to the developer, and never sent to any server other than the AI provider you selected.</li>
+  <li><strong>Your preferences</strong> — chosen provider, model name, and last-used prompt dialect, stored in <code>chrome.storage.local</code>.</li>
+  <li><strong>A temporary job reference</strong> — when you right-click an image, its URL is briefly held in <code>chrome.storage.session</code> so the result window can process it. Session storage is cleared when the browser closes.</li>
+</ul>
+
+<h2>What leaves your browser</h2>
+<p>When you generate a prompt, the selected image is converted to base64 locally and sent, along
+with the dialect instructions, directly to exactly one endpoint — the provider you chose in
+Settings:</p>
+<ul>
+  <li>Google Gemini — <code>generativelanguage.googleapis.com</code></li>
+  <li>Anthropic Claude — <code>api.anthropic.com</code></li>
+  <li>OpenAI — <code>api.openai.com</code></li>
+  <li>OpenRouter — <code>openrouter.ai</code></li>
+</ul>
+<p>Your use of those APIs is governed by the respective provider's own privacy policy and terms.
+PromptLens adds no intermediary: there is no proxy, relay, or logging server in between.</p>
+
+<h2>What the extension does not do</h2>
+<ul>
+  <li>No collection of browsing history, page content, or personal information</li>
+  <li>No analytics, tracking pixels, or crash reporting</li>
+  <li>No storage of generated prompts or processed images beyond the current window</li>
+  <li>No sale or transfer of any data to any party</li>
+</ul>
+
+<h2>Permissions explained</h2>
+<ul>
+  <li><code>contextMenus</code> — adds the “Generate prompt from image” right-click item.</li>
+  <li><code>storage</code> — saves your key and preferences locally.</li>
+  <li><code>&lt;all_urls&gt;</code> — required to fetch the pixels of an image you explicitly right-click on any website, so it can be sent to your chosen AI provider. The extension reads nothing else from pages and injects no content scripts.</li>
+</ul>
+
+<h2>Changes and contact</h2>
+<p>If this policy changes, the update will be published at this URL with a new date. Questions:
+open an issue at <a href="https://github.com/YOUR_USERNAME/promptlens/issues">github.com/YOUR_USERNAME/promptlens</a>.</p>
+</div>
+</body>
+</html>
